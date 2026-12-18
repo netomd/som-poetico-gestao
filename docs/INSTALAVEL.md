@@ -1,21 +1,45 @@
-# Instalador Windows — como ele aparece no GitHub
+# Instalador Windows — como gerar e baixar
 
-O repositório sozinho não gera instalador. Quem gera é o GitHub Actions
-rodando `.github/workflows/build-windows.yml` num computador Windows da
-nuvem do GitHub.
+O código do sistema já está completo neste repositório. O instalador
+`.exe` é compilado pelo **GitHub Actions** num computador Windows da
+nuvem do GitHub — não precisa compilar nada no PC.
 
-Fluxo:
-1. Fase 1 do `CLAUDE.md` pronta (esqueleto Tauri buildando).
-2. Disparar o workflow manualmente (aba Actions → Build Windows → Run
-   workflow) ou publicar uma tag `v0.1.0`.
-3. O Actions compila o Rust, monta o instalador NSIS `.exe` e anexa numa
-   Release em rascunho do repositório.
-4. Baixar o `.exe` da Release e instalar no Windows.
+## Gerar o instalador
 
-Observações:
-- Sem assinatura digital paga, o Windows SmartScreen mostra aviso de
-  "editor desconhecido" na primeira instalação. É normal em app próprio;
-  assinatura de código é etapa posterior, se um dia for distribuir.
-- Repositório privado: Actions e Releases ficam visíveis só para quem tem
-  acesso ao repositório.
-- O instalador não vai no commit: ele é produto do build, fica na Release.
+1. No GitHub, abra o repositório e vá na aba **Actions**.
+2. Clique em **Build Windows (instalador)** na lista da esquerda.
+3. Clique em **Run workflow**, confira a versão (ex.: `v0.1.0`) e confirme.
+4. Aguarde o build terminar (o Rust compila do zero na primeira vez;
+   pode levar alguns minutos). Bolinha verde = deu certo.
+5. Vá em **Releases** (página inicial do repositório, coluna da direita).
+   O workflow cria uma Release em **rascunho** com o instalador anexado
+   (arquivo `.exe` com `setup` no nome). Baixe esse arquivo.
+6. Se quiser, publique a Release (botão de editar → Publish) para ela
+   deixar de ser rascunho. Não é obrigatório para baixar.
+
+Alternativa: publicar uma tag de versão (`v0.1.0`, `v0.2.0`...) também
+dispara o build automaticamente.
+
+## Instalar
+
+1. Execute o `.exe` baixado.
+2. Como o app ainda não tem assinatura digital paga, o Windows
+   SmartScreen pode mostrar **"O Windows protegeu o seu PC"**. Isso é
+   esperado para aplicativo próprio sem assinatura: clique em
+   **Mais informações → Executar assim mesmo**.
+3. A instalação é só para o seu usuário (não pede senha de administrador).
+4. Abra **Som Poético Gestão** pelo menu Iniciar. Na primeira abertura o
+   banco local é criado já com os 20 volumes da coleção cadastrados.
+
+## Onde ficam os dados
+
+Banco SQLite na pasta de dados do aplicativo do seu usuário Windows
+(`%APPDATA%\br.com.sompoetico.gestao`). O botão **Fazer backup do banco**
+no Painel copia o arquivo para a subpasta `backups` e mostra o caminho.
+Guarde cópias desse backup fora do computador de tempos em tempos.
+
+## Se o build falhar
+
+Abra a execução vermelha na aba Actions e leia o passo que falhou. Os
+erros mais prováveis numa primeira compilação são de dependência ou de
+configuração do Tauri; a mensagem do passo indica o arquivo e a linha.

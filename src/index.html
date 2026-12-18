@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Som Poético Gestão — Além dos Meus Olhos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="wordmark">
+      <span class="som">Som</span> <span class="poetico">Poético</span>
+      <small>GESTÃO · ALÉM DOS MEUS OLHOS</small>
+    </div>
+    <nav class="main" id="nav" aria-label="Telas do sistema">
+      <button data-view="painel" class="ativo">Painel</button>
+      <button data-view="pontos">Pontos parceiros</button>
+      <button data-view="estoque">Estoque</button>
+      <button data-view="acertos">Acertos</button>
+      <button data-view="kdp">Amazon KDP</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="aviso-navegador" class="aviso oculto">
+    <b>Você abriu a interface fora do aplicativo desktop.</b>
+    Os dados ficam no banco local do app instalado — abra o
+    <b>Som Poético Gestão</b> no Windows para cadastrar e consultar.
+  </div>
+  <div id="mensagem" class="mensagem oculto" role="status"></div>
+
+  <!-- ============ PAINEL ============ -->
+  <main id="view-painel" class="view">
+    <section class="hero">
+      <p class="colecao">COLEÇÃO ALÉM DOS MEUS OLHOS · 20 VOLUMES</p>
+      <h1>Gestão de <em>resultados</em></h1>
+      <p class="lead">Amazon e livretos físicos em pontos parceiros, num painel só.
+      Tudo que aparece aqui vem do banco local — sem número inventado.</p>
+      <div class="stats" id="hero-stats"></div>
+    </section>
+
+    <section class="bloco">
+      <p class="kicker">Evolução mensal</p>
+      <h2>Vendas e leitura <em>mês a mês</em></h2>
+      <p class="sub">Livretos vendidos nos pontos, eBooks vendidos e páginas lidas
+      no Kindle Unlimited, conforme os lançamentos e importações.</p>
+      <div class="card">
+        <div id="grafico" class="grafico"></div>
+        <p class="chart-note" id="grafico-nota"></p>
+      </div>
+    </section>
+
+    <section class="bloco">
+      <p class="kicker">Movimento recente</p>
+      <h2>Últimas <em>movimentações</em></h2>
+      <div class="card sem-padding">
+        <table class="tabela" id="tabela-ultimas">
+          <thead><tr><th>Data</th><th>Ponto</th><th>Volume</th><th>Tipo</th><th class="num">Qtd.</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="vazio oculto" id="ultimas-vazio">Nenhuma movimentação ainda.
+        Cadastre um ponto parceiro e registre a primeira remessa na tela Estoque.</p>
+      </div>
+      <div class="acoes-linha">
+        <button class="btn btn-line" id="btn-backup">Fazer backup do banco</button>
+        <span class="nota" id="caminho-banco"></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PONTOS ============ -->
+  <main id="view-pontos" class="view oculto">
+    <section class="bloco">
+      <p class="kicker">Rede física</p>
+      <h2>Pontos <em>parceiros</em></h2>
+      <p class="sub">Lojas, supermercados e comércios com livretos da coleção,
+      em consignação ou venda firme. Condição sem valor definido fica
+      como <b>a definir</b> — nada é chutado.</p>
+
+      <form id="form-ponto" class="card form">
+        <input type="hidden" id="ponto-id">
+        <h3 id="form-ponto-titulo">Novo ponto parceiro</h3>
+        <div class="grade-form">
+          <label>Nome *<input id="ponto-nome" required placeholder="Ex.: Livraria Central"></label>
+          <label>Tipo
+            <select id="ponto-tipo">
+              <option value="loja">Loja</option>
+              <option value="supermercado">Supermercado</option>
+              <option value="comercio" selected>Comércio</option>
+              <option value="outro">Outro</option>
+            </select>
+          </label>
+          <label>Cidade<input id="ponto-cidade" placeholder="Rio Branco"></label>
+          <label>UF<input id="ponto-uf" maxlength="2" placeholder="AC"></label>
+          <label>Contato (nome)<input id="ponto-contato"></label>
+          <label>WhatsApp<input id="ponto-whatsapp" placeholder="(68) 9 9999-9999"></label>
+          <label>Modelo
+            <select id="ponto-modelo">
+              <option value="consignacao" selected>Consignação</option>
+              <option value="venda_firme">Venda firme</option>
+            </select>
+          </label>
+          <label>Condição % (se definida)
+            <input id="ponto-condicao" type="number" min="0" max="100" step="0.1" placeholder="a definir">
+          </label>
+          <label>Data de entrada<input id="ponto-entrada" type="date"></label>
+          <label>Status
+            <select id="ponto-status">
+              <option value="ativo" selected>Ativo</option>
+              <option value="pausado">Pausado</option>
+              <option value="encerrado">Encerrado</option>
+            </select>
+          </label>
+          <label class="larga">Observações<input id="ponto-obs"></label>
+        </div>
+        <div class="acoes-linha">
+          <button type="submit" class="btn btn-clay" id="btn-salvar-ponto">Cadastrar ponto</button>
+          <button type="button" class="btn btn-line oculto" id="btn-cancelar-ponto">Cancelar edição</button>
+          <button type="button" class="btn btn-line" data-exportar="pontos">Exportar CSV</button>
+        </div>
+      </form>
+
+      <div class="card sem-padding">
+        <table class="tabela" id="tabela-pontos">
+          <thead><tr><th>Ponto</th><th>Tipo</th><th>Cidade</th><th>Modelo</th>
+          <th class="num">Condição</th><th>Status</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="vazio oculto" id="pontos-vazio">Nenhum ponto cadastrado ainda.
+        O primeiro parceiro entra pelo formulário acima.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ ESTOQUE ============ -->
+  <main id="view-estoque" class="view oculto">
+    <section class="bloco">
+      <p class="kicker">Livretos 15×21</p>
+      <h2>Estoque e <em>movimentações</em></h2>
+      <p class="sub">Remessa, venda, devolução, perda e ajuste. O saldo de cada
+      ponto é sempre calculado dessas movimentações — nunca digitado à mão.</p>
+
+      <form id="form-mov" class="card form">
+        <h3>Nova movimentação</h3>
+        <div class="grade-form">
+          <label>Ponto parceiro *<select id="mov-ponto" required></select></label>
+          <label>Volume *<select id="mov-volume" required></select></label>
+          <label>Tipo
+            <select id="mov-tipo">
+              <option value="remessa" selected>Remessa (entrega no ponto)</option>
+              <option value="venda">Venda</option>
+              <option value="devolucao">Devolução</option>
+              <option value="perda">Perda</option>
+              <option value="ajuste">Ajuste de entrada</option>
+            </select>
+          </label>
+          <label>Quantidade *<input id="mov-qtd" type="number" min="1" step="1" required></label>
+          <label>Data *<input id="mov-data" type="date" required></label>
+          <label>Valor unitário R$ (se definido)
+            <input id="mov-valor" type="number" min="0" step="0.01" placeholder="a definir">
+          </label>
+          <label class="larga">Observações<input id="mov-obs"></label>
+        </div>
+        <div class="acoes-linha">
+          <button type="submit" class="btn btn-clay">Registrar movimentação</button>
+          <button type="button" class="btn btn-line" data-exportar="movimentacoes">Exportar CSV</button>
+        </div>
+      </form>
+
+      <h3 class="titulo-tabela">Saldo por ponto e volume</h3>
+      <div class="card sem-padding">
+        <table class="tabela" id="tabela-saldos">
+          <thead><tr><th>Ponto</th><th>Volume</th><th class="num">Vendidas</th><th class="num">Saldo no ponto</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="vazio oculto" id="saldos-vazio">Sem movimentações ainda — o saldo aparece
+        depois da primeira remessa.</p>
+      </div>
+
+      <h3 class="titulo-tabela">Histórico</h3>
+      <div class="card sem-padding">
+        <table class="tabela" id="tabela-movs">
+          <thead><tr><th>Data</th><th>Ponto</th><th>Volume</th><th>Tipo</th>
+          <th class="num">Qtd.</th><th class="num">Valor unit.</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="vazio oculto" id="movs-vazio">Nenhuma movimentação registrada.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ ACERTOS ============ -->
+  <main id="view-acertos" class="view oculto">
+    <section class="bloco">
+      <p class="kicker">Consignação e venda firme</p>
+      <h2>Acertos com <em>parceiros</em></h2>
+      <p class="sub">Fechamento por ponto e período. Se deixar o valor em branco,
+      o sistema calcula das vendas com valor registradas no período e da
+      condição do ponto — sem dado suficiente, ele pede o valor em vez de chutar.</p>
+
+      <form id="form-acerto" class="card form">
+        <h3>Novo acerto</h3>
+        <div class="grade-form">
+          <label>Ponto parceiro *<select id="acerto-ponto" required></select></label>
+          <label>Período — início *<input id="acerto-inicio" type="date" required></label>
+          <label>Período — fim *<input id="acerto-fim" type="date" required></label>
+          <label>Valor devido R$ (vazio = calcular)
+            <input id="acerto-valor" type="number" min="0" step="0.01" placeholder="calcular das vendas">
+          </label>
+        </div>
+        <div class="acoes-linha">
+          <button type="submit" class="btn btn-clay">Fechar acerto</button>
+          <button type="button" class="btn btn-line" data-exportar="acertos">Exportar CSV</button>
+        </div>
+      </form>
+
+      <div class="card sem-padding">
+        <table class="tabela" id="tabela-acertos">
+          <thead><tr><th>Ponto</th><th>Período</th><th class="num">Devido</th>
+          <th class="num">Pago</th><th class="num">Em aberto</th><th>Status</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="vazio oculto" id="acertos-vazio">Nenhum acerto fechado ainda.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ AMAZON KDP ============ -->
+  <main id="view-kdp" class="view oculto">
+    <section class="bloco">
+      <p class="kicker">eBooks · Kindle Unlimited</p>
+      <h2>Amazon <em>KDP</em></h2>
+      <p class="sub">Importe o relatório do KDP em CSV: o sistema mostra a prévia,
+      casa cada título com o volume da coleção (por ASIN ou título) e só grava
+      depois da sua confirmação. Arquivo repetido não duplica.</p>
+
+      <div class="card form">
+        <h3>Importar relatório</h3>
+        <div class="grade-form">
+          <label>Mês do relatório *<input id="kdp-periodo" type="month" required></label>
+          <label>Arquivo CSV do KDP *<input id="kdp-arquivo" type="file" accept=".csv,text/csv"></label>
+        </div>
+        <div class="acoes-linha">
+          <button type="button" class="btn btn-line" id="btn-kdp-analisar">Analisar arquivo</button>
+          <button type="button" class="btn btn-clay oculto" id="btn-kdp-importar">Confirmar importação</button>
+          <button type="button" class="btn btn-line" data-exportar="kdp">Exportar CSV</button>
+        </div>
+        <div id="kdp-previa" class="oculto">
+          <p class="nota" id="kdp-previa-resumo"></p>
+          <div class="sem-padding tabela-rolavel">
+            <table class="tabela" id="tabela-kdp-previa">
+              <thead><tr><th>Título no relatório</th><th>Volume</th><th>Mês</th>
+              <th class="num">Vendas</th><th class="num">Páginas KU</th><th class="num">Royalties</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="titulo-tabela">Resultados importados</h3>
+      <div class="card sem-padding tabela-rolavel">
+        <table class="tabela" id="tabela-kdp">
+          <thead><tr><th>Mês</th><th>Volume</th><th>Título</th>
+          <th class="num">Vendas</th><th class="num">Páginas KU</th><th class="num">Royalties</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="vazio oculto" id="kdp-vazio">Nenhum relatório importado ainda.
+        A linha de base conhecida é zero vendas — o primeiro relatório mostra a evolução.</p>
+      </div>
+      <p class="nota" id="kdp-importacoes"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Som Poético Gestão · coleção Além dos Meus Olhos · dados guardados
+    localmente neste computador, em banco SQLite.</p>
+  </footer>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

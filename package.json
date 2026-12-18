@@ -1,0 +1,1 @@
+{"description":"Sistema desktop de gestão da coleção Além dos Meus Olhos — Editora Som Poético","devDependencies":{"@tauri-apps/cli":"^2"},"name":"som-poetico-gestao","private":true,"scripts":{"build":"tauri build","dev":"tauri dev","tauri":"tauri"},"version":"0.1.0"}
