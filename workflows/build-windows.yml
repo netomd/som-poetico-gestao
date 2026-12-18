@@ -1,0 +1,42 @@
+name: Build Windows (instalador)
+
+# Gera o instalador .exe (NSIS) num runner Windows do GitHub Actions.
+# Só roda manualmente ou em tag de versão, e só funciona depois da Fase 1
+# do CLAUDE.md (esqueleto Tauri na raiz do repositório).
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Dependências do front-end
+        run: npm install
+
+      - name: Build Tauri + instalador
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "Som Poético Gestão ${{ github.ref_name }}"
+          releaseDraft: true
+          prerelease: false

@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Além dos Meus Olhos — Gestão de Resultados · Som Poético</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6; --surface:#ffffff; --surface2:#f1efe9; --ink:#23272f; --muted:#5c6169;
+  --line:rgba(35,39,47,.12); --charcoal:#2b2f36; --navy:#101e6b; --navy2:#0a1a8f;
+  --pink:#e91e7f; --orange:#f26a1b; --clay:#c2571b; --teal:#0e7c7b; --green:#123f35;
+  --glass:rgba(250,249,246,.8); --shadow:0 18px 50px rgba(20,24,40,.10); --radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#16181d;--surface:#20232a;--surface2:#262a32;--ink:#f2f0ea;--muted:#a9adb6;
+  --line:rgba(242,240,234,.14);--navy:#8fa2ff;--glass:rgba(22,24,29,.8);--shadow:0 18px 50px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,-apple-system,sans-serif;
+  line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+button{font:inherit;cursor:pointer;min-height:44px}
+input,select{font:inherit;color:var(--ink)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.serif{font-family:Newsreader,Georgia,serif}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:20px;min-height:72px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.wordmark{text-decoration:none;line-height:1;font-weight:900;letter-spacing:-.02em;font-size:1.28rem;white-space:nowrap}
+.wordmark .som{color:var(--navy)}
+.wordmark .poetico{background:linear-gradient(90deg,var(--pink),var(--orange));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.wordmark small{display:block;font-weight:600;letter-spacing:.22em;font-size:.54rem;color:var(--muted);margin-top:5px}
+nav.main{margin-left:auto;display:flex;gap:2px;align-items:center;background:var(--surface);
+  border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 8px 28px rgba(20,24,40,.08)}
+nav.main a{text-decoration:none;font-weight:600;font-size:.86rem;line-height:1;padding:11px 15px;
+  border-radius:999px;color:var(--muted);white-space:nowrap;transition:background .25s,color .25s}
+nav.main a:hover{color:var(--ink);background:var(--surface2)}
+nav.main a.ativo{background:var(--charcoal);color:#fff}
+nav.main a:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.menu-btn{display:none;margin-left:auto;align-items:center;gap:9px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);border-radius:999px;padding:11px 18px;font-weight:700;
+  box-shadow:0 8px 28px rgba(20,24,40,.08)}
+.menu-btn svg{display:block}
+.menu-btn .fechar{display:none}
+.menu-btn[aria-expanded="true"] .abrir{display:none}
+.menu-btn[aria-expanded="true"] .fechar{display:block}
+section[id]{scroll-margin-top:92px}
+@media(max-width:1020px){
+  .menu-btn{display:inline-flex}
+  nav.main{display:none;order:3;width:100%;margin-left:0;border-radius:20px;padding:8px;
+    grid-template-columns:repeat(3,1fr);gap:6px}
+  nav.main.aberto{display:grid}
+  nav.main a{text-align:center;padding:14px 8px;background:var(--surface2);color:var(--ink)}
+  nav.main a.ativo{background:var(--charcoal);color:#fff}
+}
+@media(max-width:520px){nav.main{grid-template-columns:repeat(2,1fr)}.wordmark{font-size:1.12rem}}
+
+/* hero / painel de abertura */
+.hero{background:var(--charcoal);color:#fff;position:relative;overflow:hidden}
+.hero .eye{position:absolute;right:-70px;top:40%;transform:translateY(-50%);width:560px;max-width:80vw;opacity:.14;pointer-events:none}
+.hero-in{position:relative;padding-top:64px;padding-bottom:52px}
+.hero .colecao{font-weight:700;letter-spacing:.34em;font-size:.78rem;color:#cfd3dc;margin:0}
+.hero h1{font-size:clamp(2.6rem,8vw,5.4rem);line-height:1;font-weight:900;letter-spacing:-.02em;margin:14px 0 16px;text-transform:uppercase}
+.hero h1 em{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:500;text-transform:none;letter-spacing:0;color:#ffb38a}
+.hero p.lead{max-width:680px;color:#d6d9e0;font-size:1.05rem;margin:0 0 30px}
+.hero p.lead b{color:#fff}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;border-radius:999px;
+  padding:14px 24px;border:1px solid transparent;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s;min-height:48px}
+.btn:active{transform:scale(.98)}
+.btn-clay{background:var(--clay);color:#fff}
+.btn-clay:hover{background:#a84a15}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn-line{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn-line:hover{background:var(--surface2)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);overflow:hidden;margin-top:44px}
+.stat{background:rgba(255,255,255,.05);padding:20px}
+.stat b{display:block;font-size:1.9rem;font-weight:900;letter-spacing:-.02em}
+.stat b small{font-size:.95rem;color:#aeb4c0;font-weight:600}
+.stat span{color:#b9bec9;font-size:.85rem}
+.stat .zero{color:#ffb38a}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.hero-in{padding-top:44px;padding-bottom:38px}}
+
+section{padding:72px 0 8px}
+h2{font-size:clamp(1.9rem,4.5vw,2.9rem);font-weight:900;letter-spacing:-.02em;line-height:1.08;margin:0 0 14px}
+h2 em{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:500;color:var(--clay)}
+.sub{color:var(--muted);max-width:740px;font-size:1.05rem;margin:0 0 36px}
+.kicker{font-weight:700;letter-spacing:.26em;font-size:.72rem;text-transform:uppercase;color:var(--clay);margin:0 0 12px}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 10px;font-size:1.15rem;font-weight:800}
+.card p{margin:0 0 10px;color:var(--muted)}
+.card p:last-child{margin-bottom:0}
+.card p b,.card li b{color:var(--ink)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+.tag.hot{background:rgba(194,87,27,.13);color:var(--clay)}
+.tag.good{background:rgba(14,124,123,.12);color:var(--teal)}
+.note{background:var(--surface2);border-radius:var(--radius);padding:22px 26px;color:var(--muted);margin-top:26px}
+.note b{color:var(--ink)}
+ul.clean{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+ul.clean li{padding-left:26px;position:relative;color:var(--muted)}
+ul.clean li::before{content:"—";position:absolute;left:0;color:var(--clay);font-weight:800}
+
+/* painel do sistema */
+.panel-shell{background:var(--charcoal);border-radius:28px;padding:14px;box-shadow:var(--shadow)}
+.panel-in{background:var(--bg);border-radius:20px;padding:28px}
+@media(max-width:640px){.panel-in{padding:20px 16px}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:11px 18px;font-weight:600}
+.tab[aria-selected="true"]{background:var(--charcoal);border-color:var(--charcoal);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.kpi b{display:block;font-size:1.7rem;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.kpi b small{font-size:.85rem;color:var(--muted);font-weight:600}
+.kpi span{color:var(--muted);font-size:.84rem}
+.kpi .base{color:var(--clay)}
+.panel-cols{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+@media(max-width:900px){.panel-cols{grid-template-columns:1fr}}
+.panel-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.panel-box h3{margin:0 0 12px;font-size:1.02rem;font-weight:800}
+.panel-box p{color:var(--muted);margin:0 0 8px;font-size:.95rem}
+.alert-line{display:flex;gap:10px;padding:11px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.93rem}
+.alert-line:first-of-type{border-top:0}
+.alert-line i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--clay);margin-top:7px}
+.alert-line b{color:var(--ink)}
+.chart-note{color:var(--muted);font-size:.86rem;margin:10px 0 0}
+
+/* fases / timeline */
+.phase .when{font-weight:800;color:var(--clay);letter-spacing:.06em;text-transform:uppercase;font-size:.78rem;margin:0 0 8px}
+.hypo{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:44px}
+@media(max-width:900px){.hypo{grid-template-columns:1fr}}
+.hypo .num{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:2.2rem;color:var(--clay);line-height:1}
+
+/* parceiros */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.vs{grid-template-columns:1fr}}
+.card.featured{background:var(--green);color:#f3efe6;border-color:var(--green)}
+.card.featured p,.card.featured li{color:#c9d6cf}
+.card.featured p b,.card.featured li b{color:#fff}
+.card.featured .tag{background:rgba(255,255,255,.14);color:#fff}
+.card.featured ul.clean li::before{color:#ffb38a}
+.big-pct{font-size:2.8rem;font-weight:900;letter-spacing:-.02em;line-height:1;margin:14px 0 6px}
+.big-pct small{font-size:1rem;color:var(--muted);font-weight:600}
+.card.featured .big-pct small{color:#a9c2b6}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 0}
+.chip-static{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;font-weight:600;font-size:.9rem}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step b.n{display:block;font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:500;font-size:1.5rem;color:var(--clay)}
+.step h3{margin:4px 0 6px;font-size:1rem}
+.step p{margin:0;color:var(--muted);font-size:.9rem}
+.pitch{background:var(--charcoal);color:#fff;border-radius:28px;padding:40px;margin-top:18px}
+@media(max-width:640px){.pitch{padding:26px 20px}}
+.pitch blockquote{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:clamp(1.3rem,3vw,1.8rem);
+  line-height:1.35;margin:0 0 22px;max-width:820px}
+.pitch p{color:#b9bec9;margin:0 0 22px;max-width:720px}
+
+/* valores + calculadora */
+.split-bar{display:flex;height:44px;border-radius:12px;overflow:hidden;margin:16px 0 10px;font-weight:800;font-size:.85rem}
+.split-bar div{display:flex;align-items:center;justify-content:center;color:#fff;padding:0 8px;text-align:center;min-width:0}
+.split-ed{background:var(--green)}
+.split-pa{background:var(--clay)}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:32px;box-shadow:var(--shadow)}
+@media(max-width:640px){.calc{padding:22px 18px}}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+.field{margin-bottom:18px}
+.field label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:.92rem;margin-bottom:8px}
+.field label output{font-weight:800;color:var(--clay);white-space:nowrap}
+.field input[type=range]{width:100%;accent-color:var(--clay);min-height:32px}
+.field input[type=number]{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:48px}
+.field .hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+.results{display:grid;gap:0}
+.result{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.result:first-child{border-top:0;padding-top:2px}
+.result span{color:var(--muted);font-size:.93rem}
+.result b{font-size:1.35rem;font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+.result.total b{color:var(--clay);font-size:1.7rem}
+
+/* volumes */
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count-note{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+.vol-list{display:grid;gap:10px}
+.vol{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--surface);
+  border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+@media(max-width:640px){.vol{grid-template-columns:48px 1fr}.vol .amz{grid-column:2}}
+.vol .n{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:1.6rem;color:var(--clay);text-align:center;line-height:1}
+.vol .n small{display:block;font-family:Archivo,sans-serif;font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:4px;white-space:nowrap}
+.vol h3{margin:0 0 4px;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:1.22rem;line-height:1.2}
+.vol p{margin:0;color:var(--muted);font-size:.88rem}
+.vol .roles{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.amz{font-weight:700;font-size:.88rem;text-decoration:none;color:var(--navy);white-space:nowrap;padding:10px 0}
+.amz:hover{text-decoration:underline}
+
+/* plano + pendências */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.road{grid-template-columns:1fr}}
+.decisions{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.decisions li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px 18px 54px;position:relative}
+.decisions li::before{content:"";position:absolute;left:20px;top:22px;width:16px;height:16px;border-radius:5px;border:2px solid var(--clay)}
+.decisions b{display:block}
+.decisions span{color:var(--muted);font-size:.94rem}
+.downloads{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+footer{margin-top:84px;border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:.92rem}
+footer a{color:var(--navy);font-weight:600}
+.sources{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}
+.sources a{text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;color:var(--ink)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="wordmark" href="#topo" aria-label="Som Poético Editora">
+      <span class="som">Som</span> <span class="poetico">Poético</span><small>EDITORA · RIO BRANCO — AC</small>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPrincipal">
+      <svg class="abrir" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="fechar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      Menu
+    </button>
+    <nav class="main" id="menuPrincipal" aria-label="Seções">
+      <a href="#painel">Painel</a>
+      <a href="#amazon">Amazon</a>
+      <a href="#parceiros">Pontos parceiros</a>
+      <a href="#valores">Valores</a>
+      <a href="#volumes">Volumes</a>
+      <a href="#plano">Plano 90 dias</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="topo">
+  <svg class="eye" viewBox="0 0 200 120" fill="none" aria-hidden="true">
+    <path d="M6 60C36 18 70 6 100 6s64 12 94 54c-30 42-64 54-94 54S36 102 6 60Z" stroke="#fff" stroke-width="3"/>
+    <circle cx="100" cy="60" r="30" stroke="#fff" stroke-width="3"/><circle cx="100" cy="60" r="11" fill="#fff"/>
+  </svg>
+  <div class="wrap hero-in">
+    <p class="colecao">COLEÇÃO ALÉM DOS MEUS OLHOS · GESTÃO DE RESULTADOS</p>
+    <h1>Do zero<br>ao <em>giro.</em></h1>
+    <p class="lead">O sistema que acompanha a evolução da coleção nos dois canais de venda: <b>eBooks na Amazon</b> — os 20 volumes no Kindle Unlimited, hoje com zero vendas — e <b>livretos físicos 15×21 cm em pontos parceiros</b> (lojas, supermercados e comércios). Um número resume tudo: <b>exemplares vendidos por mês</b>.</p>
+    <div class="cta-row">
+      <a class="btn btn-clay" href="#amazon">Estratégia para sair do zero</a>
+      <a class="btn btn-ghost" href="#parceiros">Operação de pontos parceiros</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b class="zero">0</b><span>vendas na Amazon até aqui — a linha de base</span></div>
+      <div class="stat"><b>20<small> / 20</small></b><span>volumes no Kindle Unlimited — todos, sem exceção</span></div>
+      <div class="stat"><b>15×21<small> cm</small></b><span>formato do livreto físico em produção</span></div>
+      <div class="stat"><b>10–20</b><span>pontos parceiros no piloto — não a cidade inteira</span></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- PAINEL -->
+<section id="painel">
+  <p class="kicker">O sistema</p>
+  <h2>Um painel, <em>cinco telas,</em> nenhum número inventado.</h2>
+  <p class="sub">O sistema nasce com o estado real — Amazon zerada, nenhum ponto parceiro ainda — e enche com a operação. Cada tela mostra o que se registra, o que se decide e o alerta que muda comportamento. Toque nas telas:</p>
+
+  <div class="panel-shell">
+    <div class="panel-in">
+      <div class="tabs" role="tablist" aria-label="Telas do sistema de gestão">
+        <button class="tab" role="tab" data-screen="visao" aria-selected="true">Visão geral</button>
+        <button class="tab" role="tab" data-screen="amazon" aria-selected="false">Amazon</button>
+        <button class="tab" role="tab" data-screen="pontos" aria-selected="false">Pontos parceiros</button>
+        <button class="tab" role="tab" data-screen="producao" aria-selected="false">Produção e estoque</button>
+        <button class="tab" role="tab" data-screen="financeiro" aria-selected="false">Financeiro</button>
+      </div>
+      <div id="screen"></div>
+    </div>
+  </div>
+
+  <div class="downloads">
+    <button class="btn btn-line" id="dlVendas" type="button">Baixar planilha de controle de vendas (CSV)</button>
+    <button class="btn btn-line" id="dlPontos" type="button">Baixar planilha de pontos parceiros (CSV)</button>
+  </div>
+  <p class="chart-note">As planilhas vêm com as colunas do sistema e a linha de base de dezembro/2026 — é o registro que alimenta o painel enquanto a operação roda.</p>
+</section>
+
+<!-- AMAZON -->
+<section id="amazon">
+  <p class="kicker">Canal 1 · Amazon KDP</p>
+  <h2>Zero vendas é sintoma. <em>Três hipóteses,</em> nesta ordem.</h2>
+  <p class="sub">Zero venda quase nunca é um problema só. O teste é sequencial: primeiro garantir que a página converte, depois mandar tráfego. Tráfego para página que não converte queima o pouco alcance que existe — são ~23 mil seguidores com engajamento de 0,02–0,06% por post.</p>
+
+  <div class="hypo">
+    <article class="card"><span class="num">1</span><h3 style="margin-top:8px">Descoberta zero</h3><p>Ninguém chega na página: link na bio genérico, palavras-chave e categorias não trabalhadas no KDP e <b>20 volumes soltos</b> que não se empurram — sem série vinculada, um livro não vende o próximo.</p></article>
+    <article class="card"><span class="num">2</span><h3 style="margin-top:8px">Conversão zero</h3><p>Quem chega não compra: <b>sem avaliações</b>, a página não tem prova social; descrição em tom de sinopse literária; capa que não lê em miniatura; amostra que não fisga.</p></article>
+    <article class="card"><span class="num">3</span><h3 style="margin-top:8px">Preço e formato</h3><p>Preço fora da faixa de royalty de 70% do KDP ou caro para livreto curto sem avaliação. E o ponto central: <b>os 20 volumes já estão no Kindle Unlimited</b> — mesmo assim ninguém lê. Estar no catálogo não basta; sem descoberta, nem a leitura gratuita acontece.</p></article>
+  </div>
+
+  <div class="road">
+    <article class="card phase"><p class="when">Semanas 1–2 · custo zero</p><h3>Fundação da página</h3>
+      <ul class="clean">
+        <li><b>Série vinculada no KDP</b> — os 20 volumes como série “Além dos Meus Olhos”, com ordem de leitura</li>
+        <li><b>Categorias e palavras-chave</b> por volume, com a dor do momento: luto, ansiedade, maternidade, recomeço</li>
+        <li><b>Descrição que vende</b> — primeira linha é dor + promessa: “Para quem está…”</li>
+        <li><b>Perfil de autor do Celso já existe</b> (Author Central) — conferir se os 20 volumes estão vinculados a ele e manter foto e bio atualizadas; psicologia é autoridade</li>
+        <li><b>Amostra grátis</b> mostrando o melhor trecho, não a ficha técnica</li>
+        <li><b>Kindle Unlimited já ativo nos 20 volumes</b> — manter a inscrição no KDP Select sem deixar vencer (ciclos de 90 dias, exclusividade digital; o físico não é afetado) e usar as promoções do programa como alavanca</li>
+      </ul></article>
+    <article class="card phase"><p class="when">Semanas 2–6</p><h3>Prova social honesta</h3>
+      <ul class="clean">
+        <li><b>Leitores beta</b> — 20–30 pessoas do Instagram, WhatsApp e palestras recebem o volume do momento delas</li>
+        <li>Convite a avaliar na Amazon com <b>opinião real</b> — sem pagar avaliação nem trocar por nota positiva, o que viola os termos da Amazon e derruba a conta</li>
+        <li><b>Pedido dentro do livro</b> — última página pede avaliação e aponta para o próximo volume da série</li>
+        <li>Meta da fase: sair do zero de avaliações nos volumes de entrada <b>1, 7, 9, 10 e 16</b></li>
+      </ul></article>
+    <article class="card phase"><p class="when">Semanas 3–12</p><h3>Tráfego que já existe</h3>
+      <ul class="clean">
+        <li><b>Rosto do Celso</b> — reel curto por momento (“se você está em luto, leia isso”), link direto para o volume certo, não para a home</li>
+        <li><b>QR code</b> no livreto físico e no material das palestras apontando para a série</li>
+        <li><b>Preço de entrada</b> no volume 1 + promoções do KDP Select em datas de momento (Dia das Mães, janeiro)</li>
+        <li><b>Amazon Ads só depois</b> — com página convertendo e avaliações no lugar, teste pequeno e medido</li>
+      </ul></article>
+  </div>
+
+  <div class="note"><b>O que entra no painel:</b> unidades vendidas, páginas lidas no Kindle Unlimited (os 20 volumes participam), avaliações (quantidade e média) e posição na categoria — importados do relatório do KDP, sem digitação. Como a base é zero, qualquer número depois é evolução mensurável.</div>
+</section>
+
+<!-- PARCEIROS -->
+<section id="parceiros">
+  <p class="kicker">Canal 2 · Livretos 15×21 cm</p>
+  <h2>Consignação para entrar, <em>venda firme</em> para quem gira.</h2>
+  <p class="sub">O parceiro cede um espaço de balcão na loja, no supermercado ou no comércio dele. A editora arca com display, cartaz e reposição. Parceiro só prioriza o que dá margem — por isso a economia dele vem primeiro no desenho:</p>
+
+  <div class="vs">
+    <article class="card featured">
+      <span class="tag">Entrada · consignação</span>
+      <p class="big-pct">40%<small> do preço de capa fica com o parceiro</small></p>
+      <p><b>O parceiro não investe nada.</b> A editora deixa display + exemplares, acerta mensalmente o que vendeu via Pix e repõe na visita. Remove a objeção “não tenho capital, não quero risco”.</p>
+      <ul class="clean">
+        <li>Editora fica com <b>60% da capa</b>, antes de impressão e logística</li>
+        <li>Acerto mensal com contagem na visita</li>
+        <li>Teto de exemplares por ponto, definido no acordo</li>
+      </ul>
+    </article>
+    <article class="card">
+      <span class="tag">Ponto que gira · venda firme</span>
+      <p class="big-pct">45–50%<small> de desconto sobre a capa</small></p>
+      <p>Para o ponto que já provou giro: o parceiro compra o lote com desconto maior, <b>a editora antecipa caixa</b> e sai da rota de reposição daquele ponto.</p>
+      <ul class="clean">
+        <li>Margem maior para o parceiro, risco de estoque dele</li>
+        <li>Editora sem visita de contagem — só reposição sob pedido</li>
+        <li>É a recompensa de quem cuidou do display</li>
+      </ul>
+    </article>
+  </div>
+
+  <h3 style="margin:44px 0 6px;font-size:1.3rem;font-weight:800">Onde entrar primeiro</h3>
+  <p class="sub" style="margin-bottom:0">Rio Branco e Acre, onde a editora já tem logística. Dez pontos ativos valem mais que cem assinados e parados.</p>
+  <div class="chips">
+    <span class="chip-static">Supermercados e mercadinhos</span>
+    <span class="chip-static">Farmácias</span>
+    <span class="chip-static">Papelarias</span>
+    <span class="chip-static">Cafés</span>
+    <span class="chip-static">Clínicas e consultórios</span>
+    <span class="chip-static">Salões</span>
+    <span class="chip-static">Igrejas e livrarias religiosas</span>
+    <span class="chip-static">Floriculturas · Mãe e Maternidade</span>
+    <span class="chip-static">Escolas particulares · Universo Adolescente</span>
+  </div>
+
+  <div class="grid2" style="margin-top:36px">
+    <article class="card"><h3>O kit do ponto — não os 20 títulos de uma vez</h3>
+      <ul class="clean">
+        <li>Display de balcão com a identidade da coleção</li>
+        <li><b>3–5 títulos de momento universal</b> por ponto, 5–10 exemplares de cada: Um Dia de Cada Vez, Quando a Vida Pede Pausa, Mãe, Antes que a Raiva Vença, Quando o Mundo Desmorona</li>
+        <li>Cartaz “menos que uma xícara de café” + QR para a série na Amazon — o físico alimenta o digital e vice-versa</li>
+        <li>Acordo simples de <b>1 página</b>: consignação, acerto mensal via Pix, contagem na visita e o que acontece com avaria ou furto — definido antes, não depois do problema</li>
+      </ul></article>
+    <article class="card"><h3>A regra do giro</h3>
+      <p>Ponto sem giro em 30 dias: <b>troca os títulos uma vez</b>. Sem giro de novo: retira e realoca o display para outro estabelecimento. O display é o ativo escasso — ele fica onde vende.</p>
+      <p>Visita quinzenal no piloto, depois mensal: contagem, reposição, acerto e registro de tudo no sistema. É a visita que gera o dado que o painel mostra.</p>
+    </article>
+  </div>
+
+  <div class="steps" aria-label="Rotina da operação de pontos parceiros">
+    <div class="step"><b class="n">1</b><h3>Prospecção</h3><p>Pitch de economia: “você não investe, fica com 40%, eu reponho”.</p></div>
+    <div class="step"><b class="n">2</b><h3>Instalação</h3><p>Kit montado no balcão, com foto registrada no sistema.</p></div>
+    <div class="step"><b class="n">3</b><h3>Visita e contagem</h3><p>Quinzenal no piloto: estoque por título, giro, reposição.</p></div>
+    <div class="step"><b class="n">4</b><h3>Acerto</h3><p>Mensal via Pix, sobre o que vendeu — registrado por ponto.</p></div>
+    <div class="step"><b class="n">5</b><h3>Decisão</h3><p>Gira: vira venda firme. Não gira: troca título ou realoca.</p></div>
+  </div>
+
+  <div class="pitch">
+    <p class="kicker" style="color:#ffb38a">O pitch para o dono do estabelecimento</p>
+    <blockquote id="pitchText">“Eu deixo o display e os livretos aqui no seu balcão, sem você investir nada. De cada exemplar vendido, 40% fica com a loja. Eu passo a cada quinze dias para contar, repor e acertar o que vendeu via Pix. Se em 30 dias não girar, eu retiro — você não perde nada.”</blockquote>
+    <p>Curto porque a objeção é curta: risco zero, margem clara, saída combinada. O resto é a visita cumprir o prometido.</p>
+    <button class="btn btn-ghost" id="copyPitch" type="button">Copiar o pitch</button>
+    <span id="copyOk" style="margin-left:12px;color:#ffb38a;font-weight:700" aria-live="polite"></span>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section id="valores">
+  <p class="kicker">Valores · sugestões a validar</p>
+  <h2>Preço se ancora no valor, <em>custo é piso.</em></h2>
+  <p class="sub">A tabela de valores e custos da editora ainda não entrou nesta conta — o que segue é sugestão de posicionamento para confrontar com ela, não margem calculada. Se a conta não fechar, o ajuste é em tiragem, acabamento ou capa — <b style="color:var(--ink)">nunca na margem do parceiro</b>, que é o que mantém o ponto vivo.</p>
+
+  <div class="grid3">
+    <article class="card">
+      <span class="tag hot">eBook · volume 1, porta de entrada</span>
+      <p class="big-pct">R$ 7,90–9,90</p>
+      <p>Preço de teste, coerente com o “menos que uma xícara de café” que a editora já comunica. O volume 1 existe para vender os outros 19.</p>
+    </article>
+    <article class="card">
+      <span class="tag">eBook · demais volumes</span>
+      <p class="big-pct">R$ 12,90–14,90</p>
+      <p>Livreto curto de reflexão com avaliação no lugar sustenta essa faixa; sem avaliação, começar no piso. Manter dentro da faixa de royalty de 70% do KDP — confirmar os limites vigentes no painel antes de fechar. Com a série vinculada, um <b>box digital da coleção</b> vira a âncora de valor.</p>
+    </article>
+    <article class="card">
+      <span class="tag">Físico 15×21 · preço de capa</span>
+      <p class="big-pct">R$ 24,90–34,90</p>
+      <p>Conforme páginas e acabamento. E um <b>kit presenteável</b> de 3 volumes do mesmo momento, com preço fechado: presente é o uso natural do livreto — Dia das Mães, visita a enfermo, luto.</p>
+    </article>
+  </div>
+
+  <article class="card" style="margin-top:18px">
+    <h3>Como a capa se divide — exemplo a R$ 29,90 na consignação</h3>
+    <div class="split-bar" aria-hidden="true">
+      <div class="split-ed" style="flex:60">Editora · 60% · R$ 17,94</div>
+      <div class="split-pa" style="flex:40">Parceiro · 40% · R$ 11,96</div>
+    </div>
+    <p>Antes de impressão e logística. Na venda firme a 50%, o parceiro paga <b>R$ 14,95</b> por exemplar e revende a R$ 29,90. Antes de fechar a capa, um teste rápido de disposição a pagar com 30–50 leitoras (4 perguntas de Van Westendorp simplificadas) e o confronto com o custo unitário da tabela.</p>
+  </article>
+
+  <div class="calc" style="margin-top:18px">
+    <h3 style="margin:0 0 6px;font-size:1.3rem;font-weight:800">Simulador da operação</h3>
+    <p style="color:var(--muted);margin:0 0 28px">Mexa nos valores e veja a conta dos dois canais. Simulação nesta sessão — os números oficiais nascem da tabela da editora.</p>
+    <div class="calc-grid">
+      <div>
+        <div class="field">
+          <label for="capa">Preço de capa do livreto <output id="capaOut">R$ 29,90</output></label>
+          <input type="range" id="capa" min="19.9" max="44.9" step="1" value="29.9">
+        </div>
+        <div class="field">
+          <label for="pctParceiro">Parte do parceiro na consignação <output id="pctOut">40%</output></label>
+          <input type="range" id="pctParceiro" min="30" max="50" step="5" value="40">
+        </div>
+        <div class="field">
+          <label for="custo">Custo de impressão por exemplar (da tabela)</label>
+          <input type="number" id="custo" min="0" step="0.1" placeholder="Ex.: 8,50 — preencher com a tabela da editora">
+          <p class="hint">Sem custo informado, a conta mostra o valor antes da impressão.</p>
+        </div>
+        <div class="field">
+          <label for="pontos">Pontos parceiros ativos <output id="pontosOut">10</output></label>
+          <input type="range" id="pontos" min="1" max="50" step="1" value="10">
+        </div>
+        <div class="field">
+          <label for="giro">Exemplares por ponto, por mês <output id="giroOut">10</output></label>
+          <input type="range" id="giro" min="1" max="60" step="1" value="10">
+        </div>
+        <div class="field">
+          <label for="ebookPreco">Preço do eBook <output id="ebookOut">R$ 9,90</output></label>
+          <input type="range" id="ebookPreco" min="4.9" max="19.9" step="1" value="9.9">
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="ebookVendas">eBooks vendidos por mês <output id="ebookVendasOut">50</output></label>
+          <input type="range" id="ebookVendas" min="0" max="500" step="10" value="50">
+          <p class="hint">Royalty de 70% aplicado — confirmar a faixa vigente no KDP.</p>
+        </div>
+      </div>
+      <div class="results" aria-live="polite">
+        <div class="result"><span>Parceiro ganha por exemplar</span><b id="rParceiroEx">R$ 11,96</b></div>
+        <div class="result"><span>Editora recebe por exemplar</span><b id="rEditoraEx">R$ 17,94</b></div>
+        <div class="result"><span id="rLiquidoLabel">Editora por exemplar, antes da impressão</span><b id="rLiquidoEx">R$ 17,94</b></div>
+        <div class="result"><span>Parceiro ganha por mês, no ponto dele</span><b id="rParceiroMes">R$ 119,60</b></div>
+        <div class="result"><span>Físico: editora por mês, todos os pontos</span><b id="rFisicoMes">R$ 1.794,00</b></div>
+        <div class="result"><span>Amazon: royalty por eBook vendido</span><b id="rEbookEx">R$ 6,93</b></div>
+        <div class="result"><span>Amazon: editora por mês</span><b id="rEbookMes">R$ 346,50</b></div>
+        <div class="result total"><span>Exemplares por mês (a North Star)</span><b id="rTotalEx">150</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUMES -->
+<section id="volumes">
+  <p class="kicker">A coleção na operação</p>
+  <h2>20 volumes, <em>papéis diferentes.</em></h2>
+  <p class="sub">Nem todo volume faz o mesmo trabalho: um abre a porta na Amazon, cinco compõem o kit do ponto, alguns vivem de data e de escola. Todos os 20 estão no Kindle Unlimited, sem exceção. Numeração conforme a página oficial — 1 a 10 e 16 a 20 confirmados; cinco volumes sem número explícito, na faixa provável 11–15, a confirmar com a editora.</p>
+
+  <div class="controls" role="group" aria-label="Filtrar volumes por papel na operação">
+    <button class="chip" data-filter="todos" aria-pressed="true">Todos os 20</button>
+    <button class="chip" data-filter="entrada" aria-pressed="false">Porta de entrada Amazon</button>
+    <button class="chip" data-filter="kit" aria-pressed="false">Kit do ponto parceiro</button>
+    <button class="chip" data-filter="sazonal" aria-pressed="false">Data e escola</button>
+    <button class="chip" data-filter="ku" aria-pressed="false">Kindle Unlimited · todos os 20</button>
+  </div>
+  <p class="count-note" id="contagem" aria-live="polite"></p>
+  <div class="vol-list" id="volumesList"></div>
+
+  <div class="note"><b>Kindle Unlimited:</b> os 20 volumes participam, sem exceção — o assinante lê sem pagar por título, e a editora recebe por página lida. <b>Links da Amazon</b> com a tag de afiliado da editora (<b>sompoetico-20</b>), extraídos da página oficial da coleção. Preços, notas e avaliações não foram verificados — a Amazon bloqueou a leitura na pesquisa — e nenhum valor foi inventado aqui. O painel registra o preço vigente de cada volume quando a fundação da página for feita.</div>
+</section>
+
+<!-- PLANO -->
+<section id="plano">
+  <p class="kicker">Plano 30 · 60 · 90</p>
+  <h2>Noventa dias para <em>decidir com dado.</em></h2>
+  <div class="road" style="margin-bottom:44px">
+    <article class="card phase"><p class="when">30 dias · fundação</p><h3>Sair do zero de estrutura</h3><p>Fundação Amazon completa (série, categorias, palavras-chave, descrições, conferência do perfil de autor do Celso — já existente — com os 20 volumes vinculados, e da inscrição dos 20 volumes no Kindle Unlimited), preços de entrada aplicados, leitores beta rodando, kit do ponto montado, <b>10 pontos piloto prospectados</b> e o sistema no ar com a linha de base zero.</p></article>
+    <article class="card phase"><p class="when">60 dias · primeiro giro</p><h3>Primeiras vendas e acertos</h3><p>Primeiras avaliações nos volumes de entrada, pontos piloto instalados com <b>primeira contagem e primeiro acerto</b>, reels do Celso apontando para volumes específicos e leitura do giro por ponto e por título.</p></article>
+    <article class="card phase"><p class="when">90 dias · decisão</p><h3>Expandir só onde provou</h3><p>Quais títulos giram no físico, quais convertem na Amazon, quais pontos viram venda firme. Teste pequeno de Amazon Ads se a página estiver convertendo. <b>Expansão de pontos só onde o piloto provou giro.</b></p></article>
+  </div>
+
+  <h2 style="font-size:clamp(1.6rem,3.5vw,2.2rem)">Para fechar os números, faltam três coisas.</h2>
+  <p class="sub">Sem elas, preço sugerido continua sugestão. Com elas, o simulador vira conta oficial e o painel nasce completo:</p>
+  <ul class="decisions">
+    <li><b>A tabela de valores e custos da editora</b><span>Custo de impressão do 15×21 por tiragem e o preço que a editora já pensou — é o confronto que valida (ou corrige) a capa de R$ 24,90–34,90.</span></li>
+    <li><b>Tiragem física atual ou planejada</b><span>Quantos exemplares por título — é o que dimensiona o kit do piloto e o estoque central do painel.</span></li>
+    <li><b>Preços atuais dos eBooks na Amazon</b><span>A leitura segue bloqueada na pesquisa; abrir os 20 links no navegador e anotar, ou liberar o acesso para conferir.</span></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0"><b style="color:var(--ink)">Base desta página</b> · dezembro de 2026</p>
+    <div class="sources">
+      <a href="https://sompoetico.com/alemdosmeusolhos/" target="_blank" rel="noopener">Página oficial da coleção</a>
+      <a href="https://sompoetico.com/loja/" target="_blank" rel="noopener">Loja da editora</a>
+      <a href="https://wa.me/5568999621835" target="_blank" rel="noopener">WhatsApp da editora</a>
+    </div>
+    <p style="margin:0">Vendas na Amazon: zero, conforme relato da operação em 12/12/2026; os 20 eBooks estão no Kindle Unlimited, sem exceção, e o Celso já tem perfil de autor na Amazon, confirmados na mesma data. Instagram @editorasompoetico: ~23 mil seguidores, engajamento de 0,02–0,06% por post (out–nov/2026). Links de eBook com a tag sompoetico-20; preços da Amazon não verificados (acesso bloqueado) — nenhum valor foi inventado. Valores de capa, margens e faixas de eBook são sugestões a validar contra a tabela da editora.</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- menu principal ---------- */
+(function(){
+  var btn=document.getElementById('menuBtn'),nav=document.getElementById('menuPrincipal');
+  var links=Array.prototype.slice.call(nav.querySelectorAll('a'));
+  function fecha(){nav.classList.remove('aberto');btn.setAttribute('aria-expanded','false');}
+  btn.addEventListener('click',function(){
+    var aberto=nav.classList.toggle('aberto');
+    btn.setAttribute('aria-expanded',aberto?'true':'false');
+  });
+  links.forEach(function(a){a.addEventListener('click',fecha);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fecha();});
+  document.addEventListener('click',function(e){
+    if(nav.classList.contains('aberto')&&!nav.contains(e.target)&&!btn.contains(e.target))fecha();
+  });
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entradas){
+      entradas.forEach(function(en){
+        if(!en.isIntersecting)return;
+        links.forEach(function(a){a.classList.toggle('ativo',a.getAttribute('href')==='#'+en.target.id);});
+      });
+    },{rootMargin:'-30% 0px -60% 0px'});
+    links.forEach(function(a){
+      var alvo=document.querySelector(a.getAttribute('href'));
+      if(alvo)obs.observe(alvo);
+    });
+  }
+})();
+
+/* ---------- telas do sistema ---------- */
+function kpi(valor,rotulo,base){
+  return '<div class="kpi"><b'+(base?' class="base"':'')+'>'+valor+'</b><span>'+rotulo+'</span></div>';
+}
+function alerta(titulo,texto){
+  return '<div class="alert-line"><i></i><span><b>'+titulo+'</b> — '+texto+'</span></div>';
+}
+var CHART='<svg viewBox="0 0 560 190" width="100%" role="img" aria-label="Gráfico de evolução: linha de base zero em dezembro de 2026 e meses seguintes a registrar" style="display:block">'+
+ '<line x1="46" y1="150" x2="540" y2="150" stroke="currentColor" opacity=".25"/>'+
+ '<line x1="46" y1="150" x2="540" y2="150" stroke="#c2571b" stroke-width="2.5"/>'+
+ '<circle cx="90" cy="150" r="6" fill="#c2571b"/>'+
+ '<text x="90" y="128" text-anchor="middle" font-size="15" font-weight="800" fill="#c2571b">0</text>'+
+ '<text x="90" y="174" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">dez/26 · base</text>'+
+ [200,310,420,520].map(function(x,i){
+   var meses=['jan/27','fev/27','mar/27','abr/27'];
+   return '<circle cx="'+x+'" cy="150" r="5" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/>'+
+   '<text x="'+x+'" y="174" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">'+meses[i]+'</text>';
+ }).join('')+
+ '<text x="310" y="70" text-anchor="middle" font-size="13" font-style="italic" fill="currentColor" opacity=".55">a curva nasce com a primeira venda registrada</text></svg>';
+
+var TELAS={
+ visao:{kpis:kpi('0','exemplares vendidos no mês · North Star',true)+kpi('0','vendas na Amazon (eBooks)',true)+kpi('0','pontos parceiros ativos',true)+kpi('20','volumes na coleção'),
+   esquerda:'<h3>Evolução mensal — Amazon × físico</h3>'+CHART+'<p class="chart-note">Linha de base declarada: dezembro/2026, zero nos dois canais. Cada mês registrado entra como um ponto da curva, separado por canal e por volume.</p>',
+   direita:'<h3>Alertas que mudam comportamento</h3>'+
+     alerta('Ponto sem giro há 30 dias','visitar, trocar os títulos uma vez ou realocar o display')+
+     alerta('Estoque do ponto abaixo de 3','repor na próxima visita')+
+     alerta('Volume sem venda no mês','revisar página, preço ou papel na operação')+
+     alerta('Acerto vencido','cobrar o parceiro')+
+     '<p style="margin-top:12px">Métrica que não muda decisão não entra no painel.</p>'},
+ amazon:{kpis:kpi('0','unidades vendidas no mês',true)+kpi('—','páginas lidas no Kindle Unlimited · 20 volumes')+kpi('0','avaliações acumuladas',true)+kpi('—','posição média nas categorias'),
+   esquerda:'<h3>Por volume, importado do KDP</h3><p>Unidades, páginas lidas, avaliações e preço vigente de cada um dos 20 volumes — via importação do relatório do KDP (CSV), sem digitação manual.</p><p>A leitura que importa: <b style="color:var(--ink)">quais volumes de entrada (1, 7, 9, 10, 16) saíram do zero primeiro</b> e se a série vinculada está fazendo um volume vender o próximo.</p>',
+   direita:'<h3>Alertas da Amazon</h3>'+
+     alerta('Volume de entrada sem avaliação','acionar leitores beta daquele momento')+
+     alerta('Página lida no KU sem venda','o leitor testa e não compra: revisar descrição e preço')+
+     alerta('Preço fora da faixa de 70%','ajustar antes de qualquer tráfego pago')},
+ pontos:{kpis:kpi('0','pontos ativos',true)+kpi('10','meta de pontos no piloto')+kpi('—','giro médio por ponto / mês')+kpi('—','acertos pendentes'),
+   esquerda:'<h3>Cada ponto, uma ficha</h3><p>Nome, tipo de estabelecimento, cidade, contato, modelo (consignação ou venda firme), margem do parceiro, estoque por título, giro, última visita e acertos.</p><p>Estados do ponto: <b style="color:var(--ink)">piloto → ativo → venda firme</b>, ou pausado e encerrado quando a regra do giro manda realocar.</p>',
+   direita:'<h3>Alertas de ponto</h3>'+
+     alerta('30 dias sem giro','trocar títulos uma vez; depois, realocar o display')+
+     alerta('Visita atrasada','contagem velha é dado falso no painel')+
+     alerta('Ponto girando bem','candidato a venda firme com desconto de 45–50%')},
+ producao:{kpis:kpi('15×21<small> cm</small>','formato do livreto físico')+kpi('—','exemplares em estoque central')+kpi('—','exemplares nos pontos')+kpi('—','custo unitário (da tabela)'),
+   esquerda:'<h3>Tiragem sob controle</h3><p>Cada produção registrada: volume, tiragem, custo unitário, data e gráfica. O estoque central e o estoque em pontos se movem juntos — exemplar que sai para um display continua visível até vender ou voltar.</p>',
+   direita:'<h3>Alertas de estoque</h3>'+
+     alerta('Título do kit abaixo do mínimo','reimprimir ou redistribuir entre pontos')+
+     alerta('Exemplar parado em ponto encerrado','recolher na visita de encerramento')+
+     alerta('Custo unitário subindo','revisar capa ou tiragem antes da próxima produção')},
+ financeiro:{kpis:kpi('R$ 0','receita do mês, os dois canais',true)+kpi('—','margem por canal')+kpi('—','a receber de parceiros')+kpi('—','acertos do mês'),
+   esquerda:'<h3>Receita e margem, por canal</h3><p>Amazon entra pelo royalty do KDP; o físico, pelo acerto de cada ponto. A margem por canal mostra onde a coleção realmente ganha dinheiro — e se a capa aguenta a margem do parceiro mais a impressão.</p>',
+   direita:'<h3>Alertas financeiros</h3>'+
+     alerta('Acerto vencido','cobrar antes da próxima reposição')+
+     alerta('Margem do físico negativa','capa, tiragem ou acabamento precisam mudar')+
+     alerta('Canal concentrando a receita','dependência de um canal só é risco, não sucesso')}
+};
+function mostraTela(id){
+  document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.screen===id?'true':'false');});
+  var t=TELAS[id];
+  document.getElementById('screen').innerHTML=
+    '<div class="kpis">'+t.kpis+'</div>'+
+    '<div class="panel-cols"><div class="panel-box">'+t.esquerda+'</div><div class="panel-box">'+t.direita+'</div></div>';
+}
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){mostraTela(t.dataset.screen);});});
+mostraTela('visao');
+
+/* ---------- downloads CSV ---------- */
+function baixarCSV(nome,linhas){
+  var blob=new Blob(['\ufeff'+linhas.join('\n')],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=nome;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+document.getElementById('dlVendas').addEventListener('click',function(){
+  baixarCSV('alem-dos-meus-olhos-controle-de-vendas.csv',[
+    'data;canal;volume_numero;volume_titulo;quantidade;valor_bruto;valor_liquido_editora;ponto_parceiro;observacao',
+    '2026-12-12;amazon;;;0;0;0;;Linha de base: zero vendas na Amazon',
+    '2026-12-12;fisico;;;0;0;0;;Linha de base: nenhum ponto parceiro ativo ainda'
+  ]);
+});
+document.getElementById('dlPontos').addEventListener('click',function(){
+  baixarCSV('alem-dos-meus-olhos-pontos-parceiros.csv',[
+    'ponto;tipo_estabelecimento;cidade;contato;modelo;margem_parceiro_pct;estado;instalado_em;ultima_visita;titulos_no_kit;estoque_total;giro_mes;acerto_pendente'
+  ]);
+});
+
+/* ---------- copiar pitch ---------- */
+document.getElementById('copyPitch').addEventListener('click',function(){
+  var texto=document.getElementById('pitchText').textContent.replace(/[“”]/g,'');
+  var ok=document.getElementById('copyOk');
+  function feito(){ok.textContent='Pitch copiado.';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(feito,function(){ok.textContent='Não consegui copiar — selecione o texto acima.';});
+  }else{
+    var ta=document.createElement('textarea');ta.value=texto;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');feito();}catch(e){ok.textContent='Não consegui copiar — selecione o texto acima.';}
+    ta.remove();
+  }
+});
+
+/* ---------- simulador ---------- */
+function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+function num(id){return parseFloat(document.getElementById(id).value)||0;}
+function simula(){
+  var capa=num('capa'),pct=num('pctParceiro')/100,pontos=num('pontos'),giro=num('giro');
+  var custoRaw=document.getElementById('custo').value.replace(',','.');
+  var custo=parseFloat(custoRaw)||0,temCusto=custoRaw.trim()!=='';
+  var ebook=num('ebookPreco'),ebookVendas=num('ebookVendas');
+  document.getElementById('capaOut').textContent=brl(capa);
+  document.getElementById('pctOut').textContent=Math.round(pct*100)+'%';
+  document.getElementById('pontosOut').textContent=pontos;
+  document.getElementById('giroOut').textContent=giro;
+  document.getElementById('ebookOut').textContent=brl(ebook);
+  document.getElementById('ebookVendasOut').textContent=ebookVendas;
+  var parceiroEx=capa*pct,editoraEx=capa*(1-pct),liquido=editoraEx-custo;
+  document.getElementById('rParceiroEx').textContent=brl(parceiroEx);
+  document.getElementById('rEditoraEx').textContent=brl(editoraEx);
+  document.getElementById('rLiquidoLabel').textContent=temCusto
+    ?'Editora por exemplar, já descontada a impressão'
+    :'Editora por exemplar, antes da impressão';
+  document.getElementById('rLiquidoEx').textContent=brl(liquido);
+  document.getElementById('rParceiroMes').textContent=brl(parceiroEx*giro);
+  document.getElementById('rFisicoMes').textContent=brl(liquido*giro*pontos);
+  document.getElementById('rEbookEx').textContent=brl(ebook*0.7);
+  document.getElementById('rEbookMes').textContent=brl(ebook*0.7*ebookVendas);
+  document.getElementById('rTotalEx').textContent=(giro*pontos+ebookVendas).toLocaleString('pt-BR');
+}
+['capa','pctParceiro','custo','pontos','giro','ebookPreco','ebookVendas'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',simula);
+});
+simula();
+
+/* ---------- volumes ---------- */
+var VOLUMES=[
+ {n:'1',t:'Antes que a Raiva Vença',d:'O caminho do domínio interior',asin:'B0H27YPGLD',papeis:['entrada','kit'],rotulo:'Porta de entrada · kit do ponto'},
+ {n:'2',t:'Caminhos da Vida',d:'Entre dor, recomeços e sentidos',asin:'B0H2784YDK',papeis:[],rotulo:'Série Amazon'},
+ {n:'3',t:'Entre Noites e Amanheceres',d:'Reflexões para recomeçar e ser feliz',asin:'B0H27KMNRC',papeis:[],rotulo:'Série Amazon'},
+ {n:'4',t:'Entre o Fogo e o Tempo',d:'Amor, paixão e escolhas do coração',asin:'B0H27BZW9J',papeis:[],rotulo:'Série Amazon'},
+ {n:'5',t:'Entre Pontes e Muros',d:'O que considerar antes de partir',asin:'B0H27FGKZ6',papeis:[],rotulo:'Série Amazon'},
+ {n:'6',t:'O Valor do Tempo',d:'O que realmente importa antes do fim',asin:'B0H2978TM4',papeis:[],rotulo:'Série Amazon'},
+ {n:'7',t:'Quando a Vida Pede Pausa',d:'Lições sobre sentir, viver e recomeçar',asin:'B0H2YSK23L',papeis:['entrada','kit'],rotulo:'Entrada Amazon · kit do ponto'},
+ {n:'8',t:'Quando os Filhos Escolhem',d:'O desafio de amar, confiar e deixar ir',asin:'B0H29Q156C',papeis:[],rotulo:'Série Amazon'},
+ {n:'9',t:'Um Dia de Cada Vez',d:'Frases para acalmar a tempestade',asin:'B0H27J6YQH',papeis:['entrada','kit'],rotulo:'Entrada Amazon · kit do ponto'},
+ {n:'10',t:'Mãe',d:'O amor que nos forma e sustenta',asin:'B0H289VHKV',papeis:['entrada','kit','sazonal'],rotulo:'Entrada · kit · Dia das Mães e floriculturas'},
+ {n:'11–15',t:'Entre Telas e Verdades',d:'Número a confirmar com a editora',asin:'B0H2YMJQFJ',papeis:[],rotulo:'Série Amazon'},
+ {n:'11–15',t:'Conexões que Curam, Ilusões que Ferem',d:'Número a confirmar com a editora',asin:'B0H2YQS3MX',papeis:[],rotulo:'Série Amazon'},
+ {n:'11–15',t:'Amores que Nos Constroem',d:'Número a confirmar com a editora',asin:'B0H2YHWWBY',papeis:[],rotulo:'Série Amazon'},
+ {n:'11–15',t:'Você está preparado para quando a vida desacelerar?',d:'Número a confirmar com a editora',asin:'B0H2YSMRFN',papeis:[],rotulo:'Série Amazon'},
+ {n:'11–15',t:'Entre Sonhos, Escolhas e Silêncios',d:'Número a confirmar com a editora',asin:'B0H2YW2PBT',papeis:[],rotulo:'Série Amazon'},
+ {n:'16',t:'Quando o Mundo Desmorona dentro de nós',d:'Para os dias em que tudo desaba por dentro',asin:'B0H73Q9ZJN',papeis:['entrada','kit'],rotulo:'Entrada Amazon · kit do ponto'},
+ {n:'17',t:'A Travessia do Desconhecido',d:'Perdas, recomeços e o sentido de viver',asin:'B0H73CBTWW',papeis:[],rotulo:'Série Amazon'},
+ {n:'18',t:'Maternidade',d:'Entre medos e desafios, o amor prevalece · Halanna Miranda',asin:'B0H7347P3V',papeis:['sazonal'],rotulo:'Dia das Mães · floriculturas e clínicas'},
+ {n:'19',t:'Universo Adolescente',d:'Compreender para aproximar',asin:'B0HMZG3BDP',papeis:['sazonal'],rotulo:'Escolas e palestras'},
+ {n:'20',t:'Universo Adolescente — Quase 18… e agora?',d:'Escolhas, futuro e vida adulta',asin:'B0HMYSQ6V1',papeis:['sazonal'],rotulo:'Escolas e palestras'}
+];
+var filtroVol='todos';
+function renderVolumes(){
+  var html='',n=0;
+  VOLUMES.forEach(function(v){
+    if(filtroVol!=='todos'&&filtroVol!=='ku'&&v.papeis.indexOf(filtroVol)===-1)return;
+    n++;
+    html+='<article class="vol"><div class="n">'+v.n+'<small>volume</small></div>'+
+      '<div><h3>'+v.t+'</h3><p>'+v.d+'</p>'+
+      '<div class="roles"><span class="tag'+(v.papeis.length?' hot':'')+'">'+v.rotulo+'</span><span class="tag good">Kindle Unlimited</span></div></div>'+
+      '<a class="amz" href="https://www.amazon.com.br/dp/'+v.asin+'/?tag=sompoetico-20" target="_blank" rel="noopener">eBook na Amazon ↗</a></article>';
+  });
+  document.getElementById('volumesList').innerHTML=html;
+  document.getElementById('contagem').textContent=n+' de 20 volumes'+(filtroVol==='ku'?' no Kindle Unlimited — todos, sem exceção':(filtroVol!=='todos'?' neste papel':''));
+}
+document.querySelectorAll('.chip[data-filter]').forEach(function(ch){
+  ch.addEventListener('click',function(){
+    document.querySelectorAll('.chip[data-filter]').forEach(function(c){c.setAttribute('aria-pressed','false');});
+    ch.setAttribute('aria-pressed','true');filtroVol=ch.dataset.filter;renderVolumes();
+  });
+});
+renderVolumes();
+</script>
+</body>
+</html>
