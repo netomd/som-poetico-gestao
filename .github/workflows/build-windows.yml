@@ -1,13 +1,22 @@
 name: Build Windows (instalador)
 
 # Gera o instalador .exe (NSIS) num runner Windows do GitHub Actions.
-# Só roda manualmente ou em tag de versão, e só funciona depois da Fase 1
-# do CLAUDE.md (esqueleto Tauri na raiz do repositório).
+# Roda manualmente (aba Actions) ou ao publicar uma tag de versão v*.
+# O código Tauri completo está na raiz do repositório.
 on:
   workflow_dispatch:
+    inputs:
+      versao:
+        description: "Tag da release (ex.: v0.1.0)"
+        required: true
+        default: "v0.1.0"
   push:
     tags:
       - "v*"
+
+# Necessário para o tauri-action criar a Release e anexar o instalador.
+permissions:
+  contents: write
 
 jobs:
   build-windows:
@@ -29,14 +38,26 @@ jobs:
           workspaces: "./src-tauri -> target"
 
       - name: Dependências do front-end
-        run: npm install
+        shell: bash
+        run: |
+          if [ -f package.json ]; then
+            npm install
+          else
+            echo "Sem package.json na raiz — front-end estático, nada a instalar."
+          fi
+
+      - name: Gerar icones (binarios nao vao no push)
+        shell: bash
+        run: |
+          pip install pillow
+          python gerar-icones.py
 
       - name: Build Tauri + instalador
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: ${{ github.ref_name }}
-          releaseName: "Som Poético Gestão ${{ github.ref_name }}"
+          tagName: ${{ inputs.versao || github.ref_name }}
+          releaseName: "Som Poético Gestão ${{ inputs.versao || github.ref_name }}"
           releaseDraft: true
           prerelease: false
